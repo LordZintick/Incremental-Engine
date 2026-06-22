@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<game id="geometry_incremental" name="Geometry Incremental"
+description="An example game for Incremental Engine about collecting squares, rectangles, circles, triangles, and other geometric shapes!">
+    <realm id="default" background="53, 130, 189" name="Euclidean Realm" description="The start of your journey">
+        <area id="settings" posX="0" posY="-1" name="Settings">
+            <include type="special" id="!save_button" posX="0.4" posY="0.1" sizeX="0.2" sizeY="0.1"></include>
+            <include type="special" id="!exit_button" posX="0.4" posY="0.25" sizeX="0.2" sizeY="0.1"></include>
+        </area>
+
+        <area id="square_area" posX="0" posY="0" name="Square Gathering Site">
+            <include type="collector" id="square_collector" posX="0.15" posY="0.3" sizeX="0.2" sizeY="1"></include>
+            <include type="currency" id="squares" posX="0.5" posY="0.5" sizeX="0.5" sizeY="0.1"></include>
+            <include type="level" id="line_tier" posX="0.5" posY="0" sizeX="0.5" sizeY="0.1"></include>
+            <include type="currency" id="rectangles" posX="0.5" posY="0.13" sizeX="0.5" sizeY="0.1"></include>
+            <include type="upgrade_category" id="rectangle_upgrades" posX="0.5" posY="0.26" sizeX="0.5" sizeY="0.2"></include>
+            <include type="upgrade_category" id="square_upgrades" posX="0.5" posY="0.62" sizeX="0.5" sizeY="0.3"></include>
+        </area>
+
+        <area id="linear_prestige_area" posX="-1" posY="0" name="Linear Prestige Area">
+            <include type="reset" id="linear_prestige" posX="0" posY="0" sizeX="1" sizeY="1"></include>
+        </area>
+
+        <area id="triangle_area" posX="1" posY="0" name="Triangle Area">
+            <include type="reset" id="triangulate" posX="0" posY="0" sizeX="1" sizeY="0.44"></include>
+            <include type="currency" id="triangles" posX="0.1" posY="0.45" sizeX="0.8" sizeY="0.1"></include>
+            <include type="upgrade_category" id="triangle_upgrades" posX="0" posY="0.56" sizeX="1" sizeY="0.44"></include>
+        </area>
+
+        <area id="stack_area" posX="1" posY="1" name="The Stacksite">
+            <include type="reset" id="stack" posX="0" posY="0" sizeX="1" sizeY="0.44"></include>
+            <include type="currency" id="stacks" posX="0.1" posY="0.45" sizeX="0.8" sizeY="0.1"></include>
+            <include type="upgrade_category" id="stack_upgrades" posX="0" posY="0.56" sizeX="0.5" sizeY="0.44"></include>
+            <include type="tier" id="stack_level" posX="0.5" posY="0.56" sizeX="0.5" sizeY="0.44"></include>
+        </area>
+    </realm>
+
+
+
+    <group id="square_features">
+        <elem>squares</elem>
+        <elem>rectangles</elem>
+        <elem>line_tier</elem>
+        <elem>square_upgrades</elem>
+        <elem>rectangle_upgrades</elem>
+    </group>
+
+    <group id="triangle_features">
+        <elem>triangles</elem>
+        <elem>triangulate</elem>
+        <elem>triangle_upgrades</elem>
+    </group>
+
+
+
+    <collector id="square_collector" type="clicker" image="square_icon">
+        <target type="currency" id="squares"></target>
+        <target type="level" id="line_tier"></target>
+    </collector>
+
+
+
+    <currency id="squares" accent="255,255,255" name="Squares" icon="square_icon"></currency>
+    <currency id="rectangles" accent="150,150,150" name="Rectangles" icon="rectangle_icon"></currency>
+    <currency id="triangles" accent="255,100,100" name="Triangles" icon="triangle_icon"></currency>
+    <currency id="stacks" accent="200,150,100" name="Stacks" icon="stack_icon"></currency>
+
+
+
+    <level id="line_tier" accent="0, 102, 255" name="Line Tier" points_name="LP" icon="line_icon" formula="50 * (l + 1) * 1.1 ^ (l + 1)">
+        <reward id="rectangles" effect="1"></reward>
+    </level>
+
+
+
+    <tier id="stack_level" accent="200,150,0" name="Stack Level" icon="stack_icon">
+        <bonus type="currency" id="squares" target="addMult" tier="1"
+        description="[color=#FFFF00]+25%[/color] [color=#000000]Square[/color] value per [color=#C89600]Stack Level[/color] (+x${effect})"
+        effect="t / 4"></bonus>
+    </tier>
+
+
+
+    <upgrade_category id="square_upgrades" accent="255, 255, 255" name="Square Upgrades" count_x="3">
+        <upgrade id="square_square_value" cost_id="squares" icon="square_square_upgrade" name="Square Square Value" cost="2 * (l + 1) + 1.1 ^ l"
+        description="Increases [color=#000000]Square[/color] value by [color=#FFFF00]50%[/color] per level.">
+            <target type="currency" id="squares" target="addMult" effect="l / 2" 
+            description="+x${effect} [color=#000000]Square[/color] value"></target>
+        </upgrade>
+
+        <upgrade id="square_lp_gain" cost_id="squares" icon="square_lp_upgrade" name="Square Line Power Gain" cost="50 + (10 * (l + 1)) + 1.1 ^ l"
+        description="Increases [color=#0065FF]LP[/color] gain by [color=#FFFF00]25%[/color] per level. Every [color=#FFFF00]10[/color] levels, increases this boost by [color=#FFFF00]5%[/color]">
+            <target type="level" id="line_tier" target="addMult" effect="l * (0.25 + floor(l / 10) * 0.05)"
+            description="+x${effect} [color=#0065FF]Line Power[/color] gain"></target>
+        </upgrade>
+    </upgrade_category>
+
+    <upgrade_category id="rectangle_upgrades" accent="150,150,150" name="Rectangle Upgrades" count_x="4">
+        <upgrade id="rectangle_square_value" cost_id="rectangles" icon="rectangle_square_upgrade" name="Rectangular Square Value" cost="1"
+        description="Increases [color=#000000]Square[/color] value by [color=#FFFF00]10%[/color] per level, multiplied by your [color=#0065FF]Line Tier[/color]." continuous_update="true">
+            <target type="currency" id="squares" target="addMult" effect="l / 10 * l_line_tier" 
+            description="+x${effect} [color=#000000]Square[/color] value"></target>
+        </upgrade>
+
+        <upgrade id="rectangle_lp_gain" cost_id="rectangles" icon="rectangle_lp_upgrade" name="Rectangular Line Power Gain" cost="1"
+        description="Increases [color=#0065FF]LP[/color] gain by [color=#FFFF00]10%[/color] per level, multiplied by your [color=#0065FF]Line Tier[/color]." continuous_update="true">
+            <target type="level" id="line_tier" target="addMult" effect="l / 10 * l_line_tier" 
+            description="+x${effect} [color=#0065FF]LP[/color] gain"></target>
+        </upgrade>
+    </upgrade_category>
+
+    <upgrade_category id="triangle_upgrades" accent="255,100,100" name="Triangle Upgrades" count_x="6" requirement="r_triangulate" caption="Triangulate once to unlock.">
+        <upgrade id="triangular_square_value" cost_id="triangles" icon="triangular_square_value" name="Triangular Square Value" cost="2 ^ l" description="Increases [color=#000000]Square[/color] value by [color=#FFFF00]100%[/color] compounding per level.">
+            <target type="currency" id="squares" target="addMult" effect="2 ^ l"
+            description="+x${effect} [color=#000000]Square[/color] value"></target>
+        </upgrade>
+
+        <upgrade id="triangular_lp_gain" cost_id="triangles" icon="triangular_lp_gain" name="Triangular Line Power Gain" cost="2 ^ l" description="Increases [color=#0065FF]LP[/color] gain by [color=#FFFF00]100%[/color] compounding per level.">
+            <target type="level" id="line_tier" target="addMult" effect="2 ^ l"
+            description="+x${effect} [color=#0065FF]LP[/color] gain"></target>
+        </upgrade>
+    </upgrade_category>
+
+    <upgrade_category id="stack_upgrades" accent="255,150,100" name="Stack Upgrades" count_x="3" requirement="r_stack" caption="Stack once to unlock.">
+        <upgrade id="stack_square_value" cost_id="stacks" icon="stack_square_value" name="Stack Square Value" cost="2 * l + 1.5 ^ l" description="Increases [color=#000000]Square[/color] value by [color=#FFFF00]x2[/color] per level.">
+            <target type="currency" id="squares" target="multMult" effect="2"
+            description="x${effect} [color=#000000]Square[/color] value"></target>
+        </upgrade>
+    </upgrade_category>
+
+
+
+    <reset id="triangulate" name="Triangulate" accent="255,100,100" icon="triangle_icon"
+    description="Reset [color=#000000]Squares[/color] features for [color=#FF6363]Triangles[/color] based on your [color=#000000]Squares[/color] and [color=#0065FF]Line Tier[/color]."
+    caption="+${triangles} Triangles" requirement_caption="Reach 10K Squares" requirement="c_squares - 9999">
+        <target id="square_features"></target>
+        <reward id="triangles" amount="(log10(c_squares - 9999) - 3) * 10 + 9 * 1.4 ^ (l_line_tier / 10)"></reward>
+    </reset>
+
+    <currency id="stack_requirement" start_amount="30"></currency>
+    <reset id="stack" name="Stack" accent="200,150,100" icon="stack_icon"
+    description="Reset [color=#000000]Squares[/color] and [color=#FF6363]Triangles[/color] features for [color=#C89664]Stacks[/color] based on your [color=#969696]Rectangles[/color] and increase your Stack Level."
+    caption="+${stacks} Stacks" requirement_caption="Reach Line Tier ${c_stack_requirement}" requirement="l_line_tier - (c_stack_requirement - 1)">
+        <target id="square_features"></target>
+        <target id="triangle_features"></target>
+        <reward id="stacks" amount="c_rectangles"></reward>
+        <reward type="tier" id="stack_level" target="increaseTier" amount="1"></reward>
+        <reward id="stack_requirement" amount="10"></reward>
+    </reset>
+
+    <currency id="linear_prestige_requirement" start_amount="25"></currency>
+    <reset id="linear_prestige" icon="line_icon" name="Linear Prestige" accent="0, 102, 255"
+    description="Reset your [color=#0065FF]Line Tier[/color], [color=#969696]Rectangles[/color], and [color=#969696]Rectangle Upgrades[/color] for a [color=#FFFF00]100%[/color] [color=#0065FF]LP[/color] boost. (Current Boost: [color=#FFFF00]+x${line_tier_total}[/color])" caption="Linear Prestige!" requirement_caption="Reach Line Tier ${c_linear_prestige_requirement}" requirement="l_line_tier - (c_linear_prestige_requirement - 1)">
+        <target type="level" id="line_tier"></target>
+        <target type="currency" id="rectangles"></target>
+        <target type="upgrade_category" id="rectangle_upgrades"></target>
+        <reward type="level" target="addMult" id="line_tier" amount="1"></reward>
+        <reward id="linear_prestige_requirement" amount="5"></reward>
+    </reset>
+
+
+
+    <icon id="square_icon"> <step method="fillRect"> <arg>x</arg> <arg>y</arg> <arg>w</arg> <arg>h</arg> <arg>color:255, 255, 255, 255</arg> </step> <step method="outlineRect"> <arg>x</arg> <arg>y</arg> <arg>w</arg> <arg>h</arg> <arg>color:0, 0, 0, 255</arg> <arg>w / 10</arg> </step> </icon> 
+
+    <icon id="rectangle_icon"> <step method="fillRect"> <arg>x</arg> <arg>y + h / 4</arg> <arg>w</arg> <arg>h - h / 4</arg> <arg>color:150, 150, 150, 255</arg> </step> <step method="outlineRect"> <arg>x</arg> <arg>y + h / 4</arg> <arg>w</arg> <arg>h - h / 4</arg> <arg>color:0, 0, 0, 255</arg> <arg>w / 10</arg> </step> </icon> 
+
+    <icon id="stack_icon"> <step method="fillRect"> <arg>x</arg> <arg>y</arg> <arg>x + w</arg> <arg>y + h / 2</arg> <arg>color:200, 150, 100, 255</arg> </step> <step method="outlineRect"> <arg>x</arg> <arg>y</arg> <arg>x + w</arg> <arg>y + h / 2</arg> <arg>color:0, 0, 0, 255</arg> <arg>w / 10</arg> </step> <step method="fillRect"> <arg>x</arg> <arg>y + h / 2</arg> <arg>x + w</arg> <arg>y + h</arg> <arg>color:200, 150, 100, 255</arg> </step> <step method="outlineRect"> <arg>x</arg> <arg>y + h / 2</arg> <arg>x + w</arg> <arg>y + h</arg> <arg>color:0, 0, 0, 255</arg> <arg>w / 10</arg> </step></icon>
+
+    <icon id="stack_upgrade_frame"> <step method="fillEllipse"> <arg>w / 2</arg> <arg>h / 2</arg> <arg>w / 2</arg> <arg>h / 2</arg> <arg>color:255,150,100,255</arg> </step> <step method="outlineEllipse"> <arg>w / 2</arg> <arg>h / 2</arg> <arg>w / 2</arg> <arg>h / 2</arg> <arg>color:0,0,0,255</arg> <arg>8</arg> </step> </icon> 
+    <icon id="stack_square_value"> <background id="stack_upgrade_frame"></background> <foreground id="square_icon" x="w / 5" y="h / 5" w="-(w / 5)" h="-(h / 5)"></foreground> </icon> 
+
+    <icon id="line_icon"> <step method="line"> <arg>x + w / 10</arg> <arg>y + h / 10</arg> <arg>x + w * 0.9</arg> <arg>y + h * 0.9</arg> <arg>color:0,0,0,255</arg> <arg>w / 2</arg> </step> <step method="line"> <arg>x + w / 10</arg> <arg>y + h / 10</arg> <arg>x + w * 0.9</arg> <arg>y + h * 0.9</arg> <arg>color:0,62,150,255</arg> <arg>w / 5</arg> </step> </icon> 
+
+    <icon id="square_upgrade_frame"> <step method="fillEllipse"> <arg>w / 2</arg> <arg>h / 2</arg> <arg>w / 2</arg> <arg>h / 2</arg> <arg>color:150,150,150,255</arg> </step> <step method="outlineEllipse"> <arg>w / 2</arg> <arg>h / 2</arg> <arg>w / 2</arg> <arg>h / 2</arg> <arg>color:0,0,0,255</arg> <arg>8</arg> </step> </icon> 
+
+    <icon id="square_square_upgrade"> <background id="square_upgrade_frame"></background> <foreground id="square_icon" x="w / 5" y="h / 5" w="-(w / 5)" h="-(h / 5)"></foreground> </icon> 
+    <icon id="square_lp_upgrade"> <background id="square_upgrade_frame"></background> <foreground id="line_icon" x="w / 5" y="h / 5" w="-(w / 5 * 2)" h="-(h / 5 * 2)"></foreground> </icon> 
+
+    <icon id="rectangle_upgrade_frame"> <step method="fillEllipse"> <arg>w / 2</arg> <arg>h / 2</arg> <arg>w / 2</arg> <arg>h / 2</arg> <arg>color:50,50,50,255</arg> </step> <step method="outlineEllipse"> <arg>w / 2</arg> <arg>h / 2</arg> <arg>w / 2</arg> <arg>h / 2</arg> <arg>color:0,0,0,255</arg> <arg>8</arg> </step> </icon> 
+
+    <icon id="rectangle_square_upgrade"> <background id="rectangle_upgrade_frame"></background> <foreground id="square_icon" x="w / 5" y="h / 5" w="-(w / 5)" h="-(h / 5)"></foreground> </icon> 
+    <icon id="rectangle_lp_upgrade"> <background id="rectangle_upgrade_frame"></background> <foreground id="line_icon" x="w / 5" y="h / 5" w="-(w / 5 * 2)" h="-(h / 5 * 2)"></foreground> </icon> 
+
+    <icon id="triangle_icon"> <step method="fillPoly"> <arg>color:255,100,100,255</arg> <arg>false</arg> <arg>x;y + h</arg> <arg>x + w;y + h</arg> <arg>x + w / 2;y</arg> </step> <step method="linePoly"> <arg>color:0,0,0,255</arg> <arg>w / 10</arg> <arg>butt</arg> <arg>x;y + h</arg> <arg>x + w;y + h</arg> <arg>x + w / 2;y</arg> </step> </icon> 
+
+    <icon id="triangle_upgrade_frame"> <step method="fillEllipse"> <arg>w / 2</arg> <arg>h / 2</arg> <arg>w / 2</arg> <arg>h / 2</arg> <arg>color:200,50,50,255</arg> </step> <step method="outlineEllipse"> <arg>w / 2</arg> <arg>h / 2</arg> <arg>w / 2</arg> <arg>h / 2</arg> <arg>color:0,0,0,255</arg> <arg>8</arg> </step> </icon>
+
+    <icon id="triangular_square_value"> <background id="triangle_upgrade_frame"></background> <foreground id="square_icon" x="w / 5" y="h / 5" w="-(w/ 5)" h="-(h / 5)"></foreground> </icon> 
+    <icon id="triangular_lp_gain"> <background id="triangle_upgrade_frame"></background> <foreground id="line_icon" x="w / 5" y="h / 5" w="-(w / 5 * 2)" h="-(h / 5 * 2)"></foreground> </icon> 
+</game>

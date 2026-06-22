@@ -1,0 +1,46 @@
+* {
+    font-family: 'ComicNeue-Angular-Bold';
+}
+input, textarea {
+    background-color: #4ba64e;
+    color: #275e29;
+    border: round;
+    border-radius: 5%;
+    border-color: #469b49;
+    font-size: large;
+}
+.small {
+    width: 35%;
+}
+.large {
+    width: 65%;
+}
+.inline_block {
+    display: inline-block;
+    vertical-align: top;
+}
+.center {
+    text-align: center;
+}
+#play_button {
+    background-color: #4ba64e;
+    color: #275e29;
+    border: round;
+    border-radius: 5px;
+    border-color: #469b49;
+    cursor: pointer;
+}
+#play_button:hover {
+    background-color: #62ca65ff;
+}
+#delete_button {
+    background-color: #a64b4b;
+    color: #5e2727;
+    border: round;
+    border-radius: 5px;
+    border-color: #9b4646;
+    cursor: pointer;
+}
+#delete_button:hover {
+    background-color: rgb(202, 98, 98);
+}
